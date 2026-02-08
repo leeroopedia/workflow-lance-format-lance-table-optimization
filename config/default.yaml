@@ -1,0 +1,45 @@
+# Lance Table Optimization - Default Configuration
+#
+# This file contains the default parameters for the optimization pipeline.
+# Override any parameter via CLI flags or by providing a custom config file.
+
+compaction:
+  # Target number of rows per fragment after compaction.
+  # Fragments smaller than this will be merged with neighbors.
+  target_rows_per_fragment: 1048576  # 1M rows
+
+  # Maximum rows per row group within a fragment.
+  max_rows_per_group: 1024
+
+  # Whether to physically remove soft-deleted rows during compaction.
+  materialize_deletions: true
+
+  # Minimum deletion ratio (0.0-1.0) before a fragment is selected for
+  # deletion materialization. 0.1 means 10% of rows must be deleted.
+  materialize_deletions_threshold: 0.1
+
+  # Number of parallel compaction threads. null = auto-detect CPU cores.
+  num_threads: null
+
+  # Batch size for scanning fragments during compaction. null = use default.
+  batch_size: null
+
+index_optimization:
+  # Number of delta indices to merge per optimization pass.
+  # null = merge all available delta indices.
+  num_indices_to_merge: null
+
+  # Restrict optimization to specific index names. null = optimize all.
+  index_names: null
+
+cleanup:
+  # Remove versions older than this duration.
+  # Accepts human-readable strings: "7d", "24h", "30d", etc.
+  older_than: "7d"
+
+  # Delete files from incomplete transactions even if they appear recent.
+  # WARNING: Only set to true when no concurrent writes are happening.
+  delete_unverified: false
+
+  # Raise an error if tagged versions fall within the cleanup window.
+  error_if_tagged_old_versions: true
